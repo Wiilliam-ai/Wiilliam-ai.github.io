@@ -19,7 +19,7 @@ export const contact = {
   github: "https://github.com/Wiilliam-ai",
   // Access key de Web3Forms (https://web3forms.com). Es pública por diseño: va en el navegador.
   // Puedes sobrescribirla con la variable NEXT_PUBLIC_WEB3FORMS_KEY.
-  web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "c42b6200-ebb8-4254-82cd-c43bcee8d435",
+  web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY!,
 };
 
 type Job = {

@@ -24,8 +24,10 @@ Abre http://localhost:3000/es/ o http://localhost:3000/en/. La raíz `/` redirig
 ## Formulario de contacto
 
 Usa [Web3Forms](https://web3forms.com). Los mensajes llegan al correo con el que creaste la access key.
-La key está en `content/site.ts` (`web3formsKey`). Es pública por diseño, así que puede ir en el código.
-Si prefieres cambiarla sin tocar el código, define `NEXT_PUBLIC_WEB3FORMS_KEY` en `.env.local`.
+La key no está en el código: se lee de `NEXT_PUBLIC_WEB3FORMS_KEY`.
+
+- En local: archivo `.env.local` (ignorado por git) con `NEXT_PUBLIC_WEB3FORMS_KEY=tu_key`.
+- En GitHub: Settings > Secrets and variables > Actions > secreto `WEB3FORMS_KEY`. El workflow lo pasa al build.
 
 ## Publicar en GitHub Pages
 

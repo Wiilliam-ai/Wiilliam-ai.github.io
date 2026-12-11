@@ -22,6 +22,7 @@ export default function ContactForm({ t }: { t: Dictionary["contact"] }) {
 
     setStatus("sending");
     try {
+      if (!contact.web3formsKey) throw new Error("Falta NEXT_PUBLIC_WEB3FORMS_KEY");
       const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data });
       const json = (await res.json()) as { success?: boolean };
       if (!json.success) throw new Error("web3forms");
