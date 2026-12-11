@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portafolio · William Castro
 
-## Getting Started
+Sitio personal bilingüe (ES/EN) hecho con Next.js 16, Tailwind CSS 4 y exportación estática para GitHub Pages.
 
-First, run the development server:
+## Desarrollo local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre http://localhost:3000/es/ o http://localhost:3000/en/. La raíz `/` redirige según el idioma del navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Dónde cambiar cosas
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Qué | Archivo |
+| --- | --- |
+| Todos los textos (ES y EN), experiencia, tecnologías, servicios | `content/site.ts` |
+| Correo, teléfono, redes y URL del sitio | `content/site.ts` (objeto `contact` y `siteUrl`) |
+| Colores y fuentes | `app/globals.css` y `lib/fonts.ts` |
+| CV descargable (ES y EN) | `public/cv/` y `cvFile` en `content/site.ts` |
+| Página | `app/[lang]/page.tsx` y `components/` |
 
-## Learn More
+## Formulario de contacto
 
-To learn more about Next.js, take a look at the following resources:
+Usa [Web3Forms](https://web3forms.com). Los mensajes llegan al correo con el que creaste la access key.
+La key está en `content/site.ts` (`web3formsKey`). Es pública por diseño, así que puede ir en el código.
+Si prefieres cambiarla sin tocar el código, define `NEXT_PUBLIC_WEB3FORMS_KEY` en `.env.local`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Publicar en GitHub Pages
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Sube el proyecto a un repositorio público llamado `Wiilliam-ai.github.io`.
+2. En Settings > Pages, elige "GitHub Actions" como origen.
+3. Cada push a `main` publica el sitio en https://wiilliam-ai.github.io
 
-## Deploy on Vercel
+Para probar la versión final en local: `npm run build` y sirve la carpeta `out/` (por ejemplo `npx serve out`).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## SEO incluido
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Páginas `/es/` y `/en/` prerenderizadas con `hreflang` y URL canónica.
+- Título, descripción y Open Graph por idioma.
+- Datos estructurados `Person` (schema.org) con LinkedIn y GitHub.
+- `sitemap.xml` y `robots.txt` generados en el build.

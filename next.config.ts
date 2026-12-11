@@ -1,12 +1,10 @@
 import type { NextConfig } from "next";
 
+// Exportación estática para GitHub Pages: `npm run build` genera la carpeta `out/`.
 const nextConfig: NextConfig = {
-  /* config options here */
-  experimental: {
-    agentFeedback: true,
-  },
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  trailingSlash: true,
+  images: { unoptimized: true },
   turbopack: {
     rules: {
       "*.css": {
